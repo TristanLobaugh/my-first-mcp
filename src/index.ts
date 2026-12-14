@@ -52,6 +52,30 @@ server.registerResource(
   })
 );
 
+// 3. Register a Prompt (User-controlled workflow template)
+server.registerPrompt(
+  "review_react_component",
+  {
+    title: "Review React Component",
+    description: "Generates a code-review checklist for a React component",
+    argsSchema: {
+      componentName: z.string().describe("Name of the component to review"),
+    },
+  },
+  ({ componentName }) => ({
+    messages: [
+      {
+        role: "user",
+        content: {
+          type: "text",
+          text: `Please review the React component "${componentName}" against our coding standards: check TypeScript prop interfaces, accessibility (ARIA), and unnecessary re-renders.`,
+        },
+      },
+    ],
+  })
+);
+
+
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
